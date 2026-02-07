@@ -1,0 +1,4497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Journal of Research and Synthesis (IJRS) - Peer Reviewed Open Access Journal</title>
+    <meta name="description"
+        content="IJRS is a peer-reviewed, open-access forum dedicated to advancing knowledge through the meaningful integration of diverse disciplinary perspectives.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables - Refined Academic Design System */
+        :root {
+            /* Primary Academic Palette - Deep Burgundy & Gold */
+            --primary: #685de2;
+            --primary-dark: #6f63dc;
+            --primary-light: #7a81e8;
+            --primary-lighter: #a85a63;
+            --accent: #C9A227;
+            --accent-light: #D4AF37;
+            --accent-dark: #a88a1f;
+
+            /* Light Mode (Default) - Clean White/Cream */
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a5a;
+            --text-muted: #6b6b7b;
+            --bg-cream: #faf9f6;
+            --bg-warm: #f5f3ef;
+            --bg-white: #ffffff;
+            --bg-card: #ffffff;
+            --border: #e8e4dc;
+            --border-light: #f0ede6;
+
+            /* Semantic Colors */
+            --success: #059669;
+            --warning: #d97706;
+            --error: #dc2626;
+
+            /* Shadows - Softer, more refined */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 10px 20px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+
+            /* Typography */
+            --font-serif: 'Crimson Text', Georgia, serif;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', system-ui, sans-serif;
+
+            /* Spacing */
+            --radius: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --max-width: 1280px;
+            --header-height: 90px;
+
+            /* Transitions */
+            --transition-speed: 0.4s;
+        }
+
+        /* Dark Mode Variables - Deep Academic */
+        [data-theme="dark"] {
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --bg-cream: #0f0f12;
+            --bg-warm: #18181b;
+            --bg-white: #1c1c1f;
+            --bg-card: #232326;
+            --border: #2e2e33;
+            --border-light: #27272a;
+
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Smooth transitions for theme switching */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color var(--transition-speed) ease,
+                color var(--transition-speed) ease,
+                border-color var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-cream);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        /* Theme Toggle Button - Refined */
+        .theme-toggle {
+            position: fixed;
+            top: 120px;
+            right: 30px;
+            z-index: 1000;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .theme-toggle .fa-sun {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        .theme-toggle .fa-moon {
+            opacity: 0;
+            transform: rotate(-90deg) scale(0.5);
+        }
+
+        [data-theme="dark"] .theme-toggle .fa-sun {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+        }
+
+        [data-theme="dark"] .theme-toggle .fa-moon {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        /* Animated background transition */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-cream);
+            z-index: -1;
+            transition: background var(--transition-speed) ease;
+        }
+
+        /* Scholarly Ornaments - Refined */
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            color: var(--accent);
+            font-size: 0.875rem;
+            letter-spacing: 0.5em;
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            max-width: 120px;
+        }
+
+        .drop-cap::first-letter {
+            float: left;
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            line-height: 0.85;
+            padding-right: 0.75rem;
+            padding-top: 0.1rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Buttons - Refined Scholarly Style */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(114, 47, 55, 0.2);
+        }
+
+        [data-theme="dark"] .btn-primary {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(114, 47, 55, 0.25);
+        }
+
+        [data-theme="dark"] .btn-primary:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(201, 162, 39, 0.25);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            font-weight: 500;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(114, 47, 55, 0.15);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+        }
+
+        .btn-ghost:hover {
+            background-color: var(--bg-warm);
+            color: var(--primary);
+            border-color: var(--border);
+        }
+
+        .btn-sm {
+            padding: 0.625rem 1.25rem;
+            font-size: 0.8125rem;
+        }
+
+        .btn-lg {
+            padding: 1.125rem 2.25rem;
+            font-size: 1rem;
+        }
+
+        /* Header - Refined Academic Elegance */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(250, 249, 246, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s, background-color var(--transition-speed);
+        }
+
+        [data-theme="dark"] .header {
+            background-color: rgba(28, 28, 31, 0.95);
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-top {
+            background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-dark) 100%);
+            color: rgba(255, 255, 255, 0.95);
+            padding: 0.625rem 0;
+            font-size: 0.8125rem;
+            font-family: var(--font-sans);
+            letter-spacing: 0.03em;
+        }
+
+        .header-top-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-top-info {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .header-top-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.95;
+        }
+
+        .header-top-info i {
+            color: var(--accent);
+            font-size: 0.75rem;
+        }
+
+        .header-top-social {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .header-top-social a {
+            color: rgba(255, 255, 255, 0.85);
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .header-top-social a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .header-main {
+            padding: 1.25rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .logo:hover {
+            opacity: 0.9;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(114, 47, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .logo:hover .logo-icon::before {
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+
+        [data-theme="dark"] .logo-icon {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo-text h1 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-style: italic;
+            letter-spacing: 0.02em;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.625rem 1.25rem;
+            background: var(--bg-white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            transition: all 0.2s;
+        }
+
+        .user-menu-btn:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            min-width: 240px;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.98);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .user-menu:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border-bottom: 1px solid var(--border-light);
+            transition: all 0.15s;
+        }
+
+        .user-dropdown a:hover {
+            background: var(--bg-cream);
+            color: var(--primary);
+            padding-left: 1.75rem;
+        }
+
+        .user-dropdown a:last-child {
+            border-bottom: none;
+            color: var(--error);
+        }
+
+        .user-dropdown a:last-child:hover {
+            background: rgba(220, 38, 38, 0.05);
+        }
+
+        /* Navigation - Refined Academic Journal Style */
+        .nav {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .nav::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.6;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 1.125rem 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-family: var(--font-sans);
+            letter-spacing: 0.01em;
+            border-radius: var(--radius);
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background-color: transparent;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 40%;
+        }
+
+        .nav-link i {
+            font-size: 0.625rem;
+            transition: transform 0.2s;
+            opacity: 0.6;
+        }
+
+        .nav-item:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            min-width: 280px;
+            background-color: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 50;
+            list-style: none;
+            padding: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown li a {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border-radius: calc(var(--radius) - 2px);
+            transition: all 0.15s;
+            cursor: pointer;
+            font-family: var(--font-sans);
+        }
+
+        .dropdown li a:hover {
+            background-color: var(--bg-cream);
+            color: var(--primary);
+            padding-left: 1.5rem;
+        }
+
+        .dropdown li a::before {
+            content: '•';
+            margin-right: 0.5rem;
+            color: var(--accent);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .dropdown li a:hover::before {
+            opacity: 1;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius);
+            transition: background 0.2s;
+        }
+
+        .mobile-menu-toggle:hover {
+            background: var(--bg-warm);
+        }
+
+        /* Hero Section - Video Background */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(114, 47, 55, 0.92) 0%, rgba(90, 37, 44, 0.88) 50%, rgba(60, 25, 30, 0.85) 100%);
+            z-index: 1;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            padding: 6rem 0 4rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 420px;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .hero-main h2 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            line-height: 1.1;
+            font-weight: 600;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-main>p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            line-height: 1.7;
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 9999px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            font-family: var(--font-sans);
+            letter-spacing: 0.02em;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .badge:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .badge i {
+            color: var(--accent);
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-ctas .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: var(--primary-dark);
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3);
+        }
+
+        .hero-ctas .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+            box-shadow: 0 8px 25px rgba(201, 162, 39, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .hero-ctas .btn-outline {
+            border-color: rgba(255, 255, 255, 0.4);
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-ctas .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.6);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* CFP Card - Refined Glassmorphism */
+        .cfp-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-xl);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        [data-theme="dark"] .cfp-card {
+            background: rgba(35, 35, 38, 0.95);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .cfp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+        }
+
+        .cfp-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.375rem;
+            margin-bottom: 1.75rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+        }
+
+        .cfp-card h3 i {
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .cfp-details {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .cfp-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            background-color: var(--bg-cream);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            border-left: 3px solid var(--accent);
+            transition: all 0.2s;
+        }
+
+        .cfp-item:hover {
+            transform: translateX(4px);
+            background-color: var(--bg-warm);
+        }
+
+        .cfp-label {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-family: var(--font-sans);
+        }
+
+        .cfp-value {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-family: var(--font-display);
+        }
+
+        .cfp-card .btn {
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        /* Metrics Strip - Elegant Numbers */
+        .metrics {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .metrics::before {
+            content: '❦';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-white);
+            padding: 0 1.5rem;
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .metric:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 60px;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--border), transparent);
+        }
+
+        .metric-value {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .metric-value::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 2px;
+        }
+
+        .metric-label {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            letter-spacing: 0.02em;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* Section Styles - Refined */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+            position: relative;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -0.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            line-height: 1.7;
+            font-family: var(--font-serif);
+            font-style: italic;
+            margin-top: 1.75rem;
+        }
+
+        /* Subject Areas - Refined Card Grid */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .subject-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .subject-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(114, 47, 55, 0.02) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .subject-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-6px);
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .subject-card:hover::after {
+            opacity: 1;
+        }
+
+        .subject-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--bg-warm) 0%, var(--bg-cream) 100%);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .subject-icon i {
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s;
+        }
+
+        .subject-card:hover .subject-icon {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .subject-card:hover .subject-icon::before {
+            opacity: 1;
+        }
+
+        .subject-card:hover .subject-icon i {
+            color: white;
+        }
+
+        .subject-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.375rem;
+            margin-bottom: 0.875rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .subject-card p {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .subject-link {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-sans);
+            transition: all 0.3s;
+        }
+
+        .subject-link i {
+            transition: transform 0.3s;
+        }
+
+        .subject-card:hover .subject-link {
+            color: var(--accent-dark);
+        }
+
+        .subject-card:hover .subject-link i {
+            transform: translateX(6px);
+        }
+
+        /* Articles Section - Editorial List */
+        .articles-list {
+            display: grid;
+            gap: 1.75rem;
+        }
+
+        .article-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .article-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--border);
+            transform: translateX(6px);
+        }
+
+        .article-card:hover::before {
+            opacity: 1;
+        }
+
+        .article-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .article-type {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-warm);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: var(--radius);
+            font-family: var(--font-sans);
+            border: 1px solid var(--border);
+        }
+
+        .article-type.research {
+            background-color: rgba(5, 150, 105, 0.08);
+            color: var(--success);
+            border-color: rgba(5, 150, 105, 0.2);
+        }
+
+        [data-theme="dark"] .article-type.research {
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+
+        .article-type.review {
+            background-color: rgba(217, 119, 6, 0.08);
+            color: var(--warning);
+            border-color: rgba(217, 119, 6, 0.2);
+        }
+
+        [data-theme="dark"] .article-type.review {
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        .article-stats {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+        }
+
+        .article-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .article-stats i {
+            font-size: 0.875rem;
+            opacity: 0.7;
+        }
+
+        .article-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .article-title a {
+            color: inherit;
+            text-decoration: none;
+            background-image: linear-gradient(var(--primary), var(--primary));
+            background-size: 0% 2px;
+            background-repeat: no-repeat;
+            background-position: left bottom;
+            transition: background-size 0.4s;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            background-size: 100% 2px;
+        }
+
+        .article-authors {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.875rem;
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .article-doi {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            font-family: 'Courier New', monospace;
+            margin-bottom: 1.5rem;
+            padding: 0.625rem 1rem;
+            background: var(--bg-cream);
+            border-radius: var(--radius);
+            display: inline-block;
+            border: 1px solid var(--border-light);
+        }
+
+        .article-actions {
+            display: flex;
+            gap: 0.875rem;
+            flex-wrap: wrap;
+        }
+
+        .article-actions .btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-pdf {
+            background-color: rgba(220, 38, 38, 0.08);
+            color: var(--error);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            font-weight: 500;
+        }
+
+        [data-theme="dark"] .btn-pdf {
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+
+        .btn-pdf:hover {
+            background-color: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        /* Why Publish Section - Refined */
+        .why-publish {
+            background-color: var(--bg-warm);
+            position: relative;
+        }
+
+        .why-publish::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 2rem;
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 6px 12px rgba(114, 47, 55, 0.15);
+            transition: all 0.4s;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(114, 47, 55, 0.25);
+        }
+
+        [data-theme="dark"] .feature-icon {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-content h4 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            margin-bottom: 0.625rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .feature-content p {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Indexing Strip - Refined */
+        .indexing {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .indexing-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .indexing-title {
+            font-family: var(--font-sans);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            position: relative;
+        }
+
+        .indexing-title::after {
+            content: '—';
+            margin-left: 1rem;
+            color: var(--border);
+        }
+
+        .indexing-logos {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .indexing-logo {
+            height: 40px;
+            opacity: 0.4;
+            filter: grayscale(100%) contrast(1.2);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        [data-theme="dark"] .indexing-logo {
+            filter: grayscale(100%) contrast(1.2) brightness(1.5);
+        }
+
+        .indexing-logo:hover {
+            opacity: 1;
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.1);
+        }
+
+        [data-theme="dark"] .indexing-logo:hover {
+            filter: grayscale(0%) contrast(1) brightness(1.2);
+        }
+
+        /* Issue Browser - Refined */
+        .issue-browser {
+            background-color: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 3.5rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .issue-browser-form {
+            display: flex;
+            gap: 1rem;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .form-group label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: var(--font-sans);
+        }
+
+        .form-control {
+            padding: 0.875rem 1.25rem;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.9375rem;
+            background-color: var(--bg-cream);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--bg-white);
+            box-shadow: 0 0 0 4px rgba(114, 47, 55, 0.08);
+        }
+
+        [data-theme="dark"] .form-control:focus {
+            box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.15);
+        }
+
+        /* Footer - Refined Academic Footer */
+        .footer {
+            background: linear-gradient(180deg, #1a1a1f 0%, #0f0f12 100%);
+            color: var(--bg-cream);
+            padding: 5rem 0 2.5rem;
+            position: relative;
+        }
+
+        [data-theme="dark"] .footer {
+            background: linear-gradient(180deg, #0f0f12 0%, #050508 100%);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            color: white;
+            font-size: 1.625rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        .footer-brand p {
+            color: #a1a1aa;
+            font-size: 0.9375rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-family: var(--font-serif);
+        }
+
+        .footer-contact {
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 0.9375rem;
+            color: #a1a1aa;
+            transition: all 0.3s;
+        }
+
+        .footer-contact-item:hover {
+            color: white;
+        }
+
+        .footer-contact-item i {
+            color: var(--accent);
+            width: 20px;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .footer-links h4 {
+            font-family: var(--font-display);
+            color: white;
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.875rem;
+            font-weight: 600;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: #a1a1aa;
+            font-size: 0.9375rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-family: var(--font-sans);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 0.5rem;
+        }
+
+        .footer-links a::before {
+            content: '›';
+            color: var(--accent);
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2e2e33;
+            padding-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.875rem;
+            color: #6b6b7b;
+            font-family: var(--font-sans);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .footer-social a {
+            width: 44px;
+            height: 44px;
+            background-color: #2e2e33;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a1a1aa;
+            transition: all 0.3s;
+            font-size: 0.9375rem;
+        }
+
+        .footer-social a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(114, 47, 55, 0.4);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-cream);
+            z-index: 200;
+            overflow-y: auto;
+            padding: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .mobile-nav.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            transition: background 0.2s;
+        }
+
+        .mobile-nav-close:hover {
+            background: var(--bg-warm);
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav-item {
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.125rem;
+            font-family: var(--font-display);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mobile-nav-link:hover {
+            background: var(--bg-warm);
+            color: var(--primary);
+            padding-left: 2rem;
+        }
+
+        .mobile-dropdown {
+            list-style: none;
+            background: var(--bg-warm);
+            display: none;
+            padding: 0.5rem 0;
+        }
+
+        .mobile-dropdown.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-dropdown li a {
+            display: block;
+            padding: 0.875rem 1.5rem 0.875rem 2.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .mobile-dropdown li a:hover {
+            color: var(--primary);
+            border-left-color: var(--accent);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        [data-theme="dark"] .mobile-dropdown li a:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Auth Pages - Refined Scholarly Login */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(135deg, rgba(114, 47, 55, 0.95) 0%, rgba(90, 37, 44, 0.95) 100%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            padding: 2rem;
+            position: relative;
+        }
+
+        .auth-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(201, 162, 39, 0.1) 0%, transparent 50%);
+        }
+
+        .auth-container {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 480px;
+            padding: 3rem;
+            position: relative;
+            z-index: 1;
+            border: 1px solid var(--border);
+        }
+
+        [data-theme="dark"] .auth-container {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-header .logo-icon {
+            margin: 0 auto 1.5rem;
+            width: 80px;
+            height: 80px;
+            font-size: 2.25rem;
+            box-shadow: 0 12px 24px rgba(114, 47, 55, 0.25);
+            border-radius: var(--radius-lg);
+        }
+
+        [data-theme="dark"] .auth-header .logo-icon {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-header h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .auth-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .auth-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .form-row label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+        }
+
+        .form-row input {
+            padding: 1rem 1.25rem;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: var(--font-sans);
+            background: var(--bg-cream);
+            color: var(--text-primary);
+        }
+
+        .form-row input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--bg-white);
+            box-shadow: 0 0 0 4px rgba(114, 47, 55, 0.08);
+        }
+
+        [data-theme="dark"] .form-row input:focus {
+            box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.15);
+        }
+
+        .form-row input.error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.8125rem;
+            display: none;
+            font-family: var(--font-sans);
+        }
+
+        .form-row input.error+.error-message {
+            display: block;
+        }
+
+        .auth-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .social-login {
+            display: grid;
+            gap: 0.875rem;
+        }
+
+        .btn-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-cream);
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-sans);
+        }
+
+        .btn-social:hover {
+            background: var(--bg-warm);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Toast Notifications - Refined */
+        .toast-container {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+        }
+
+        .toast {
+            background: var(--bg-white);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.75rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 340px;
+            max-width: 420px;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: var(--font-sans);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .toast {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .toast.success {
+            border-left-color: var(--success);
+        }
+
+        .toast.error {
+            border-left-color: var(--error);
+        }
+
+        .toast.warning {
+            border-left-color: var(--warning);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Modal - Refined Academic Dialog */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            padding: 0;
+            max-width: 640px;
+            width: 100%;
+            max-height: 85vh;
+            overflow: hidden;
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border);
+        }
+
+        [data-theme="dark"] .modal {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.75rem 2.25rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-cream);
+        }
+
+        .modal-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.625rem;
+            color: var(--primary);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--border-light);
+            color: var(--text-primary);
+        }
+
+        .modal-content {
+            padding: 2.25rem;
+            overflow-y: auto;
+            max-height: calc(85vh - 90px);
+            font-family: var(--font-serif);
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        /* Article Detail Page - Reading Experience */
+        .article-detail {
+            padding: 0;
+            background: var(--bg-cream);
+        }
+
+        .article-detail-header {
+            background: linear-gradient(to bottom, var(--bg-white), var(--bg-cream));
+            padding: 4rem 0 3rem;
+            margin-bottom: 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .article-meta-full {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+        }
+
+        .article-meta-full span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .article-meta-full i {
+            color: var(--accent);
+            font-size: 0.875rem;
+        }
+
+        .article-content {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 3.5rem 2.5rem 5rem;
+            background: var(--bg-white);
+            box-shadow: var(--shadow);
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            min-height: 100vh;
+        }
+
+        [data-theme="dark"] .article-content {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .article-abstract {
+            background: var(--bg-cream);
+            padding: 2.25rem;
+            border-radius: var(--radius-lg);
+            margin: 2.5rem 0;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .article-abstract::before {
+            content: 'Abstract';
+            position: absolute;
+            top: -14px;
+            left: 2.25rem;
+            background: var(--bg-white);
+            padding: 0.25rem 1.25rem;
+            font-family: var(--font-display);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .article-abstract h4 {
+            display: none;
+        }
+
+        .article-abstract p {
+            font-family: var(--font-serif);
+            font-size: 1.125rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .article-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.75rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .keyword {
+            background: var(--bg-white);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            color: var(--primary);
+            border: 1px solid var(--border);
+            font-family: var(--font-sans);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .keyword:hover {
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard - Scholarly Portal */
+        .dashboard {
+            padding: 2.5rem 0;
+            background: var(--bg-cream);
+            min-height: calc(100vh - 300px);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2.5rem;
+        }
+
+        .sidebar {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 100px;
+        }
+
+        [data-theme="dark"] .sidebar {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: grid;
+            gap: 0.25rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius);
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            font-family: var(--font-sans);
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--bg-cream);
+            color: var(--primary);
+            border-left-color: var(--accent);
+            padding-left: 1.5rem;
+        }
+
+        .sidebar-menu a i {
+            width: 20px;
+            color: var(--accent);
+            font-size: 0.9375rem;
+        }
+
+        .dashboard-content {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        [data-theme="dark"] .dashboard-content {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-cream);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card-value {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-card-label {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-family: var(--font-sans);
+            font-weight: 500;
+        }
+
+        /* Submission Form - Refined */
+        .submission-form {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .form-section {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            background: var(--bg-white);
+            position: relative;
+        }
+
+        .form-section h4 {
+            font-family: var(--font-display);
+            font-size: 1.375rem;
+            margin-bottom: 1.75rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            font-weight: 600;
+        }
+
+        .form-section h4 i {
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            background: var(--bg-cream);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: var(--bg-warm);
+            transform: translateY(-2px);
+        }
+
+        .file-upload i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.25rem;
+            opacity: 0.7;
+            transition: all 0.4s;
+        }
+
+        .file-upload:hover i {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .file-upload p {
+            margin: 0.25rem 0;
+            color: var(--text-secondary);
+        }
+
+        /* Reading Progress Bar */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 1000;
+            transition: width 0.1s;
+            box-shadow: 0 0 10px rgba(114, 47, 55, 0.3);
+        }
+
+        [data-theme="dark"] .reading-progress {
+            box-shadow: 0 0 10px rgba(201, 162, 39, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .cfp-card {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .metric:nth-child(2)::after {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .theme-toggle {
+                top: 100px;
+                right: 20px;
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                font-size: 15px;
+            }
+
+            .container {
+                padding: 0 1.25rem;
+            }
+
+            .header-top-info {
+                display: none;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .header-actions {
+                display: none;
+            }
+
+            .hero-main h2 {
+                font-size: 2.25rem;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-content {
+                padding: 4rem 0 3rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .metric::after {
+                display: none !important;
+            }
+
+            .metric-value {
+                font-size: 2.25rem;
+            }
+
+            .section {
+                padding: 4rem 0;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+
+            .auth-container {
+                padding: 2rem;
+            }
+
+            .article-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .mobile-nav {
+                display: block;
+            }
+
+            .theme-toggle {
+                top: 85px;
+                right: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Print Styles - Academic Formatting */
+        @media print {
+
+            .header,
+            .nav,
+            .hero-ctas,
+            .footer,
+            .sidebar,
+            .reading-progress,
+            .theme-toggle,
+            .hero-video-container {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 12pt;
+                line-height: 1.5;
+            }
+
+            .article-content {
+                max-width: 100%;
+                padding: 0;
+                box-shadow: none;
+                border: none;
+                background: white !important;
+            }
+
+            .article-detail-header {
+                background: white !important;
+                padding: 2rem 0;
+                border-bottom: 2px solid #000;
+            }
+
+            .article-card {
+                break-inside: avoid;
+                border: 1px solid #ddd;
+                margin-bottom: 1rem;
+                background: white !important;
+            }
+
+            a {
+                text-decoration: none;
+                color: black !important;
+            }
+
+            .article-title a {
+                background: none !important;
+            }
+        }
+
+        /* Focus States */
+        a:focus-visible,
+        button:focus-visible,
+        .form-control:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: rgba(114, 47, 55, 0.15);
+            color: var(--primary-dark);
+        }
+
+        [data-theme="dark"] ::selection {
+            background: rgba(201, 162, 39, 0.25);
+            color: #f5f5f7;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 5px;
+            border: 2px solid var(--bg-cream);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        [data-theme="dark"] ::-webkit-scrollbar-track {
+            background: var(--bg-warm);
+        }
+
+        [data-theme="dark"] ::-webkit-scrollbar-thumb {
+            background: #404040;
+            border: 2px solid var(--bg-warm);
+        }
+
+        [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    
+    <script>
+        fetch("http://localhost:8081/wp-json/wp/v2/posts")
+            .then(res => res.json())
+            .then(posts => {
+                const container = document.getElementById("posts");
+
+                posts.forEach(post => {
+                    const div = document.createElement("div");
+                    div.innerHTML = `
+        <h2>${post.title.rendered}</h2>
+        <div>${post.excerpt.rendered}</div>
+        <a href="${post.link}" target="_blank">Read More</a>
+        <hr/>
+      `;
+                    container.appendChild(div);
+                });
+            })
+            .catch(err => console.error(err));
+    </script>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-sun"></i>
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress" style="width: 0%; display: none;"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-content" id="modalContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="app">
+        <!-- Content will be dynamically loaded here -->
+    </div>
+     
+    <script>
+    function submitPaper() {
+      fetch("http://localhost:8081/wp-json/journal/v1/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "AI in Healthcare",
+          content: "This paper discusses AI usage in medical field",
+          author: "Devesh"
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        console.log("Response:", data);
+        alert("Submitted successfully!");
+      })
+      .catch(err => console.error(err));
+    }
+
+    // Button click bind AFTER DOM loaded
+    document.getElementById("submitBtn")
+      .addEventListener("click", submitPaper);
+  </script>
+  
+    <script>
+        // Theme Management
+        const themeManager = {
+            init() {
+                const savedTheme = localStorage.getItem('ijrs_theme') || 'light';
+                this.setTheme(savedTheme);
+
+                document.getElementById('themeToggle').addEventListener('click', () => {
+                    this.toggle();
+                });
+            },
+
+            setTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('ijrs_theme', theme);
+
+                // Update meta theme-color for mobile browsers
+                const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+                if (!metaThemeColor) {
+                    const meta = document.createElement('meta');
+                    meta.name = 'theme-color';
+                    meta.content = theme === 'dark' ? '#0f0f12' : '#722F37';
+                    document.head.appendChild(meta);
+                } else {
+                    metaThemeColor.content = theme === 'dark' ? '#0f0f12' : '#722F37';
+                }
+            },
+
+            toggle() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+                // Add transition class for smooth icon animation
+                const toggle = document.getElementById('themeToggle');
+                toggle.style.transform = 'scale(0.8) rotate(180deg)';
+
+                setTimeout(() => {
+                    this.setTheme(newTheme);
+                    toggle.style.transform = 'scale(1) rotate(0deg)';
+                }, 200);
+
+                // Show toast notification
+                showToast(`Switched to ${newTheme} mode`, 'info');
+            }
+        };
+
+        // Application State
+        const state = {
+            currentUser: JSON.parse(localStorage.getItem('ijrs_user')) || null,
+            currentPage: 'home',
+            articles: [
+                {
+                    id: 1,
+                    title: "Climate Change Adaptation Strategies: Synthesizing Indigenous Knowledge Systems with Modern Environmental Science",
+                    authors: "Dr. A. Sharma, Prof. B. Johnson, Dr. C. Patel",
+                    doi: "10.1234/ijrs.2026.001",
+                    type: "research",
+                    views: 1240,
+                    downloads: 856,
+                    abstract: "This study explores the integration of traditional ecological knowledge with contemporary climate science to develop robust adaptation strategies...",
+                    keywords: ["Climate Change", "Indigenous Knowledge", "Environmental Science", "Sustainability"],
+                    discipline: "Environment & Sustainability",
+                    pdfUrl: "#",
+                    published: "2026-01-15"
+                },
+                {
+                    id: 2,
+                    title: "Neuroaesthetics and Machine Learning: Bridging Cognitive Science and Artificial Intelligence in Art Authentication",
+                    authors: "Prof. J. Martinez, Dr. L. Chen",
+                    doi: "10.1234/ijrs.2026.002",
+                    type: "review",
+                    views: 892,
+                    downloads: 634,
+                    abstract: "An interdisciplinary review examining how neural networks and cognitive models can be combined for art authentication...",
+                    keywords: ["Neuroaesthetics", "Machine Learning", "Art Authentication", "Cognitive Science"],
+                    discipline: "Technology & Engineering",
+                    pdfUrl: "#",
+                    published: "2026-01-10"
+                },
+                {
+                    id: 3,
+                    title: "Participatory Action Research in Urban Planning: Integrating GIS, Sociology, and Community Engagement",
+                    authors: "Dr. R. Kumar, Dr. S. Williams, Prof. T. Anderson",
+                    doi: "10.1234/ijrs.2026.003",
+                    type: "research",
+                    views: 756,
+                    downloads: 521,
+                    abstract: "This paper presents a methodological framework combining geographic information systems with sociological inquiry...",
+                    keywords: ["Urban Planning", "GIS", "Sociology", "Participatory Research"],
+                    discipline: "Social Sciences",
+                    pdfUrl: "#",
+                    published: "2026-01-05"
+                },
+                {
+                    id: 4,
+                    title: "Ethical Frameworks for AI in Healthcare: A Synthesis of Medical Ethics and Computer Science Perspectives",
+                    authors: "Dr. M. Thompson, Prof. N. Gupta, Dr. O. Brown",
+                    doi: "10.1234/ijrs.2026.004",
+                    type: "research",
+                    views: 689,
+                    downloads: 445,
+                    abstract: "Developing comprehensive ethical guidelines for artificial intelligence deployment in clinical settings...",
+                    keywords: ["AI Ethics", "Healthcare", "Medical Ethics", "Computer Science"],
+                    discipline: "Health & Medicine",
+                    pdfUrl: "#",
+                    published: "2026-01-01"
+                }
+            ],
+            submissions: JSON.parse(localStorage.getItem('ijrs_submissions')) || []
+        };
+
+        // Router
+        function router() {
+            const path = window.location.hash.slice(1) || 'home';
+            const [page, ...params] = path.split('/');
+
+            state.currentPage = page;
+
+            // Reset scroll and reading progress
+            window.scrollTo(0, 0);
+            updateReadingProgress();
+
+            switch (page) {
+                case 'home':
+                    renderHome();
+                    break;
+                case 'login':
+                    renderLogin();
+                    break;
+                case 'signup':
+                    renderSignup();
+                    break;
+                case 'dashboard':
+                    renderDashboard();
+                    break;
+                case 'submit':
+                    renderSubmit();
+                    break;
+                case 'track':
+                    renderTrack();
+                    break;
+                case 'article':
+                    renderArticleDetail(params[0]);
+                    break;
+                case 'discipline':
+                    renderDiscipline(params[0]);
+                    break;
+                default:
+                    renderHome();
+            }
+
+            // Update header scroll state
+            initHeaderScroll();
+        }
+
+        // Render Functions
+        function renderHome() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                ${renderHeader()}
+                ${renderNavigation()}
+                ${renderHero()}
+                ${renderMetrics()}
+                ${renderSubjects()}
+                ${renderArticles()}
+                ${renderWhyPublish()}
+                ${renderIndexing()}
+                ${renderFooter()}
+            `;
+            initHomeInteractions();
+        }
+
+        function renderHeader() {
+            const isLoggedIn = !!state.currentUser;
+            return `
+                <header class="header" id="mainHeader">
+                    <div class="header-top">
+                        <div class="container">
+                            <div class="header-top-content">
+                                <div class="header-top-info">
+                                    <span><i class="fas fa-book-open"></i> ISSN (O): Pending</span>
+                                    <span><i class="fas fa-globe"></i> Open Access</span>
+                                    <span><i class="fas fa-check-circle"></i> Peer Reviewed</span>
+                                    <span><i class="fas fa-clock"></i> 7-14 Days Review</span>
+                                </div>
+                                <div class="header-top-social">
+                                    <a href="#" onclick="showToast('Facebook page coming soon!', 'info')" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#" onclick="showToast('Twitter page coming soon!', 'info')" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" onclick="showToast('LinkedIn page coming soon!', 'info')" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" onclick="showToast('Instagram page coming soon!', 'info')" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="header-main">
+                        <div class="container">
+                            <div class="header-content">
+                                <div class="logo" onclick="navigate('home')">
+                                    <div class="logo-icon">
+                                        <i class="fas fa-project-diagram"></i>
+                                    </div>
+                                    <div class="logo-text">
+                                        <h1>International Journal of Research and Synthesis</h1>
+                                        <p>Where Research Converges and Knowledge Coalesces</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="header-actions">
+                                    ${isLoggedIn ? `
+                                        <div class="user-menu">
+                                            <button class="user-menu-btn">
+                                                <i class="fas fa-user-circle"></i>
+                                                <span>${state.currentUser.name}</span>
+                                                <i class="fas fa-chevron-down" style="font-size: 0.625rem;"></i>
+                                            </button>
+                                            <div class="user-dropdown">
+                                                <a onclick="navigate('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                                                <a onclick="navigate('submit')"><i class="fas fa-upload"></i> Submit Article</a>
+                                                <a onclick="navigate('track')"><i class="fas fa-search"></i> Track Submission</a>
+                                                <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                                            </div>
+                                        </div>
+                                    ` : `
+                                        <a onclick="navigate('login')" class="btn btn-outline">Login</a>
+                                        <a onclick="navigate('signup')" class="btn btn-primary">Sign Up</a>
+                                    `}
+                                </div>
+                                
+                                <button class="mobile-menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu">
+                                    <i class="fas fa-bars"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            `;
+        }
+
+        
+
+        function renderNavigation() {
+            return `
+                <nav class="nav">
+                    <div class="container nav-content">
+                        <ul class="nav-menu">
+                            <li class="nav-item">
+                                <a onclick="navigate('home')" class="nav-link active">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link">
+                                    Disciplines <i class="fas fa-chevron-down"></i>
+                                </a>
+                                <ul class="dropdown">
+                                    <li><a onclick="navigate('discipline/natural-sciences')">Natural Sciences</a></li>
+                                    <li><a onclick="navigate('discipline/social-sciences')">Social Sciences</a></li>
+                                    <li><a onclick="navigate('discipline/humanities-arts')">Humanities & Arts</a></li>
+                                    <li><a onclick="navigate('discipline/professions')">Professions</a></li>
+                                    <li><a onclick="navigate('discipline/interdisciplinary')">Interdisciplinary Studies</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link">
+                                    Issues <i class="fas fa-chevron-down"></i>
+                                </a>
+                                <ul class="dropdown">
+                                    <li><a onclick="showToast('Current Issue loading...', 'info')">Current Issue</a></li>
+                                    <li><a onclick="showToast('Archive loading...', 'info')">Archive</a></li>
+                                    <li><a onclick="showToast('Special Issues coming soon!', 'info')">Special Issues</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link">
+                                    Publish <i class="fas fa-chevron-down"></i>
+                                </a>
+                                <ul class="dropdown">
+                                    <li><a onclick="navigate('submit')">Submit Manuscript</a></li>
+                                    <li><a onclick="showToast('Author Guidelines loading...', 'info')">Author Guidelines</a></li>
+                                    <li><a onclick="showToast('Templates downloading...', 'info')">Templates</a></li>
+                                    <li><a onclick="showModal('Publishing Costs', 'IJRS offers affordable publication fees with waivers for developing countries...')">Publishing Costs</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link">
+                                    Editorial <i class="fas fa-chevron-down"></i>
+                                </a>
+                                <ul class="dropdown">
+                                    <li><a onclick="showModal('Editorial Board', 'Our editorial board comprises distinguished scholars from multiple disciplines...')">Editorial Board</a></li>
+                                    <li><a onclick="showModal('Editor-in-Chief', 'Dr. P. Umamaheswari, Sona College of Arts and Science, Salem, India')">Editor-in-Chief</a></li>
+                                    <li><a onclick="showToast('Reviewers panel loading...', 'info')">Reviewers Panel</a></li>
+                                    <li><a onclick="showToast('Reviewer application opening...', 'info')">Join as Reviewer</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link">
+                                    Authors <i class="fas fa-chevron-down"></i>
+                                </a>
+                                <ul class="dropdown">
+                                    <li><a onclick="showModal('Instructions to Authors', 'Detailed guidelines for manuscript preparation...')">Instructions to Authors</a></li>
+                                    <li><a onclick="showModal('Author Guidelines', 'Comprehensive guide for submitting to IJRS...')">Author Guidelines</a></li>
+                                    <li><a onclick="showToast('Templates downloading...', 'info')">Templates</a></li>
+                                    <li><a onclick="showModal('Publishing Costs', 'IJRS offers affordable publication fees with waivers for developing countries...')">Publishing Costs</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a onclick="showModal('Contact Us', 'Email: researchpublishnexus@gmail.com<br>WhatsApp: +91 94870 83870<br>Address: Research Nexus Publishers, E158, Green Park Avenue, Salem-7, Tamil Nadu, India')" class="nav-link">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Mobile Navigation -->
+                <div class="mobile-nav" id="mobileNav">
+                    <div class="mobile-nav-header">
+                        <div class="logo" onclick="navigate('home'); toggleMobileNav();">
+                            <div class="logo-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="logo-text">
+                                <h1 style="font-size: 1.125rem;">IJRS</h1>
+                            </div>
+                        </div>
+                        <button class="mobile-nav-close" onclick="toggleMobileNav()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <ul class="mobile-nav-menu">
+                        <li class="mobile-nav-item">
+                            <a onclick="navigate('home'); toggleMobileNav();" class="mobile-nav-link">Home</a>
+                        </li>
+                        <li class="mobile-nav-item">
+                            <a class="mobile-nav-link" onclick="toggleDropdown(this)">
+                                Disciplines <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="mobile-dropdown">
+                                <li><a onclick="navigate('discipline/natural-sciences'); toggleMobileNav();">Natural Sciences</a></li>
+                                <li><a onclick="navigate('discipline/social-sciences'); toggleMobileNav();">Social Sciences</a></li>
+                                <li><a onclick="navigate('discipline/humanities-arts'); toggleMobileNav();">Humanities & Arts</a></li>
+                                <li><a onclick="navigate('discipline/professions'); toggleMobileNav();">Professions</a></li>
+                                <li><a onclick="navigate('discipline/interdisciplinary'); toggleMobileNav();">Interdisciplinary Studies</a></li>
+                            </ul>
+                        </li>
+                        <li class="mobile-nav-item">
+                            <a onclick="navigate('submit'); toggleMobileNav();" class="mobile-nav-link">Submit Article</a>
+                        </li>
+                        <li class="mobile-nav-item">
+                            <a onclick="navigate('track'); toggleMobileNav();" class="mobile-nav-link">Track Article</a>
+                        </li>
+                        ${state.currentUser ? `
+                            <li class="mobile-nav-item">
+                                <a onclick="navigate('dashboard'); toggleMobileNav();" class="mobile-nav-link">Dashboard</a>
+                            </li>
+                            <li class="mobile-nav-item">
+                                <a onclick="logout(); toggleMobileNav();" class="mobile-nav-link">Logout</a>
+                            </li>
+                        ` : `
+                            <li class="mobile-nav-item">
+                                <a onclick="navigate('login'); toggleMobileNav();" class="mobile-nav-link">Login</a>
+                            </li>
+                            <li class="mobile-nav-item">
+                                <a onclick="navigate('signup'); toggleMobileNav();" class="mobile-nav-link">Sign Up</a>
+                            </li>
+                        `}
+                    </ul>
+                </div>
+            `;
+        }
+
+        function renderHero() {
+            return `
+                <section class="hero">
+                    <div class="hero-video-container">
+                        <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1920&q=80">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-books-on-a-library-shelf-2197-large.mp4" type="video/mp4">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-university-campus-3249-large.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="hero-overlay"></div>
+                    <div class="hero-pattern"></div>
+                    
+                    <div class="container hero-content">
+                        <div class="hero-grid">
+                            <div class="hero-main">
+                                <h2>International Journal of Research and Synthesis</h2>
+                                <p>Building Bridges Between Disciplines for Complex Problem-Solving. IJRS is a peer-reviewed, open-access forum dedicated to advancing knowledge through the meaningful integration of diverse disciplinary perspectives.</p>
+                                
+                                <div class="hero-badges">
+                                    <span class="badge"><i class="fas fa-shield-alt"></i> Peer Reviewed</span>
+                                    <span class="badge"><i class="fas fa-globe"></i> Open Access</span>
+                                    <span class="badge"><i class="fas fa-project-diagram"></i> Interdisciplinary</span>
+                                    <span class="badge"><i class="fas fa-tachometer-alt"></i> Rapid Publication</span>
+                                </div>
+                                
+                                <div class="hero-ctas">
+                                    <a onclick="navigate('submit')" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-upload"></i> Submit Your Article
+                                    </a>
+                                    <a onclick="showToast('Current Issue loading...', 'info')" class="btn btn-outline btn-lg">
+                                        <i class="fas fa-book-open"></i> Current Issue
+                                    </a>
+                                    <a onclick="showToast('Archive loading...', 'info')" class="btn btn-outline btn-lg">
+                                        <i class="fas fa-archive"></i> Archives
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="cfp-card">
+                                <h3><i class="fas fa-bullhorn"></i> Call for Papers</h3>
+                                <div class="cfp-details">
+                                    <div class="cfp-item">
+                                        <span class="cfp-label">Volume 1, Issue 1</span>
+                                        <span class="cfp-value">March 2026</span>
+                                    </div>
+                                    <div class="cfp-item">
+                                        <span class="cfp-label">Submission Open</span>
+                                        <span class="cfp-value">Now</span>
+                                    </div>
+                                    <div class="cfp-item">
+                                        <span class="cfp-label">Author Notification</span>
+                                        <span class="cfp-value">7-14 Days</span>
+                                    </div>
+                                    <div class="cfp-item">
+                                        <span class="cfp-label">Publication Date</span>
+                                        <span class="cfp-value">28 Mar 2026</span>
+                                    </div>
+                                </div>
+                                <a onclick="navigate('submit')" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Submit Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderMetrics() {
+            return `
+                <section class="metrics">
+                    <div class="container">
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value">Monthly</div>
+                                <div class="metric-label">Publication Frequency</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">7-14</div>
+                                <div class="metric-label">Days Review Process</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Open Access</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">Global</div>
+                                <div class="metric-label">Research Community</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderSubjects() {
+            const subjects = [
+                { icon: 'fa-atom', name: 'Natural Sciences', desc: 'Physics, chemistry, biology, mathematics, and interdisciplinary scientific research bridging multiple domains.' },
+                { icon: 'fa-users', name: 'Social Sciences', desc: 'Sociology, psychology, anthropology, political science, and research addressing complex social challenges.' },
+                { icon: 'fa-book-open', name: 'Humanities & Arts', desc: 'Literature, history, philosophy, cultural studies, and creative research synthesizing diverse perspectives.' },
+                { icon: 'fa-briefcase', name: 'Professions', desc: 'Law, medicine, engineering, education, and professional practice research with interdisciplinary approaches.' },
+                { icon: 'fa-microchip', name: 'Technology & Engineering', desc: 'AI, machine learning, software engineering, data science, and emerging technologies with societal impact.' },
+                { icon: 'fa-heartbeat', name: 'Health & Medicine', desc: 'Medical research, clinical studies, public health, and healthcare innovations crossing disciplinary boundaries.' },
+                { icon: 'fa-balance-scale', name: 'Policy & Governance', desc: 'Public policy, governance, ethics, and research informing decision-making across sectors and disciplines.' },
+                { icon: 'fa-leaf', name: 'Environment & Sustainability', desc: 'Climate research, environmental studies, sustainability science, and ecological interdisciplinary work.' },
+                { icon: 'fa-project-diagram', name: 'Interdisciplinary Studies', desc: 'Research inherently integrative, moving beyond multidisciplinary juxtaposition to achieve true synthesis.' }
+            ];
+
+            return `
+                <section class="section" id="subjects">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2>Browse by Discipline</h2>
+                            <p>Explore research articles across diverse fields. We foster genuine dialogue between the sciences, humanities, arts, and professions.</p>
+                            <div class="ornament">❦</div>
+                        </div>
+                        
+                        <div class="subjects-grid">
+                            ${subjects.map(s => `
+                                <article class="subject-card" onclick="navigate('discipline/${s.name.toLowerCase().replace(/[^a-z]+/g, '-')}')">
+                                    <div class="subject-icon">
+                                        <i class="fas ${s.icon}"></i>
+                                    </div>
+                                    <h3>${s.name}</h3>
+                                    <p>${s.desc}</p>
+                                    <span class="subject-link">
+                                        View articles <i class="fas fa-arrow-right"></i>
+                                    </span>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderArticles() {
+            return `
+                <section class="section" style="background-color: var(--bg-warm);" id="articles">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2>Featured Interdisciplinary Research</h2>
+                            <p>Discover research that synthesizes theories, methods, and data from multiple fields</p>
+                            <div class="ornament">❦</div>
+                        </div>
+                        
+                        <!-- Issue Browser -->
+                        <div class="issue-browser">
+                            <form class="issue-browser-form" onsubmit="event.preventDefault(); browseIssue();">
+                                <div class="form-group">
+                                    <label for="month">Month</label>
+                                    <select id="month" class="form-control">
+                                        <option value="">Select Month</option>
+                                        ${[...Array(12)].map((_, i) => `<option value="${i + 1}">${new Date(0, i).toLocaleString('default', { month: 'long' })}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="year">Year</label>
+                                    <select id="year" class="form-control">
+                                        <option value="">Select Year</option>
+                                        <option value="2026">2026</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> View Issue
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="articles-list">
+                            ${state.articles.map(article => renderArticleCard(article)).join('')}
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 3rem;">
+                            <a onclick="showToast('All articles loading...', 'info')" class="btn btn-outline btn-lg">
+                                View All Articles <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderArticleCard(article) {
+            return `
+                <article class="article-card">
+                    <div class="article-header">
+                        <span class="article-type ${article.type}">${article.type === 'research' ? 'Research Article' : 'Review Article'}</span>
+                        <div class="article-stats">
+                            <span><i class="fas fa-eye"></i> ${article.views.toLocaleString()}</span>
+                            <span><i class="fas fa-download"></i> ${article.downloads.toLocaleString()}</span>
+                        </div>
+                    </div>
+                    <h3 class="article-title">
+                        <a onclick="navigate('article/${article.id}')">${article.title}</a>
+                    </h3>
+                    <p class="article-authors">${article.authors}</p>
+                    <p class="article-doi">DOI: ${article.doi}</p>
+                    <div class="article-actions">
+                        <a onclick="downloadPDF(${article.id})" class="btn btn-pdf">
+                            <i class="fas fa-file-pdf"></i> Download PDF
+                        </a>
+                        <a onclick="navigate('article/${article.id}')" class="btn btn-outline">
+                            <i class="fas fa-align-left"></i> Abstract
+                        </a>
+                        <a onclick="window.open('https://search.crossref.org/?q=${article.doi}', '_blank')" class="btn btn-ghost">
+                            <i class="fas fa-search"></i> CrossRef
+                        </a>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderWhyPublish() {
+            const features = [
+                { icon: 'fa-project-diagram', title: 'True Interdisciplinarity', desc: 'Dedicated venue for scholarship that moves beyond multidisciplinary juxtaposition to achieve genuine synthesis.' },
+                { icon: 'fa-object-group', title: 'Knowledge Synthesis', desc: 'Create new frameworks and understandings that could not emerge within a single field of study.' },
+                { icon: 'fa-rocket', title: 'Rapid Publication', desc: 'Fast-track review process with initial decision in 7-14 days and quick online publication.' },
+                { icon: 'fa-fingerprint', title: 'DOI for Every Article', desc: 'Each published article receives a permanent Digital Object Identifier for reliable citation and discovery.' },
+                { icon: 'fa-globe-americas', title: 'Global Reach', desc: 'Open access ensures your research reaches a worldwide audience across disciplines.' },
+                { icon: 'fa-headset', title: '24/7 Author Support', desc: 'Dedicated support team available via email and WhatsApp for all publication queries.' }
+            ];
+
+            return `
+                <section class="section why-publish" id="why-publish">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2>Why Publish with IJRS?</h2>
+                            <p>Join researchers advancing knowledge through meaningful integration of diverse disciplinary perspectives</p>
+                            <div class="ornament">❦</div>
+                        </div>
+                        
+                        <div class="features-grid">
+                            ${features.map(f => `
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas ${f.icon}"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>${f.title}</h4>
+                                        <p>${f.desc}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderIndexing() {
+            return `
+                <section class="indexing">
+                    <div class="container indexing-content">
+                        <span class="indexing-title">Indexing & Recognition</span>
+                        <div class="indexing-logos">
+                            ${['CrossRef', 'Google Scholar', 'DOAJ', 'ResearchGate', 'WorldCat', 'Scopus'].map(name => `
+                                <img src="https://via.placeholder.com/140x45/4a4a5a/ffffff?text=${encodeURIComponent(name)}" 
+                                     alt="${name}" class="indexing-logo" onclick="showToast('${name} application in progress', 'info')">
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderFooter() {
+            return `
+                <footer class="footer">
+                    <div class="container">
+                        <div class="footer-grid">
+                            <div class="footer-brand">
+                                <h3>International Journal of Research and Synthesis</h3>
+                                <p>A peer-reviewed, open-access forum dedicated to advancing knowledge through the meaningful integration of diverse disciplinary perspectives.</p>
+                                
+                                <div class="footer-contact">
+                                    <div class="footer-contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>researchpublishnexus@gmail.com</span>
+                                    </div>
+                                    <div class="footer-contact-item">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <span>+91 94870 83870</span>
+                                    </div>
+                                    <div class="footer-contact-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Research Nexus Publishers, E158, Green Park Avenue, Salem-7, Tamil Nadu, India</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="footer-links">
+                                <h4>Quick Links</h4>
+                                <ul>
+                                    <li><a onclick="navigate('home')">Home</a></li>
+                                    <li><a onclick="showToast('Current Issue loading...', 'info')">Current Issue</a></li>
+                                    <li><a onclick="showToast('Archive loading...', 'info')">Archives</a></li>
+                                    <li><a onclick="navigate('submit')">Submit Article</a></li>
+                                    <li><a onclick="navigate('track')">Track Article</a></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="footer-links">
+                                <h4>Resources</h4>
+                                <ul>
+                                    <li><a onclick="showModal('Author Guidelines', 'Comprehensive guide for preparing and submitting manuscripts...')">Author Guidelines</a></li>
+                                    <li><a onclick="showToast('Template downloading...', 'info')">Article Template</a></li>
+                                    <li><a onclick="showToast('Cover letter downloading...', 'info')">Cover Letter</a></li>
+                                    <li><a onclick="showModal('Publishing Costs', 'Affordable publication fees with waivers available...')">Publishing Costs</a></li>
+                                    <li><a onclick="showModal('Aims & Scope', 'IJRS publishes interdisciplinary research that synthesizes multiple fields...')">Aims & Scope</a></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="footer-links">
+                                <h4>Policies</h4>
+                                <ul>
+                                    <li><a onclick="showModal('Publication Policy', 'Details on publication ethics and requirements...')">Publication Policy</a></li>
+                                    <li><a onclick="showModal('Open Access Policy', 'All articles published under CC-BY license...')">Open Access Policy</a></li>
+                                    <li><a onclick="showModal('Plagiarism Policy', 'Strict anti-plagiarism measures in place...')">Plagiarism Policy</a></li>
+                                    <li><a onclick="showModal('Ethics Policy', 'Research ethics and integrity guidelines...')">Ethics Policy</a></li>
+                                    <li><a onclick="showModal('Privacy Policy', 'How we protect your personal data...')">Privacy Policy</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="footer-bottom">
+                            <p>&copy; 2026 International Journal of Research and Synthesis (IJRS). All Rights Reserved.</p>
+                            <div class="footer-social">
+                                <a href="#" onclick="showToast('Facebook coming soon!', 'info')" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" onclick="showToast('Twitter coming soon!', 'info')" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" onclick="showToast('LinkedIn coming soon!', 'info')" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" onclick="showToast('Instagram coming soon!', 'info')" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        // Auth Pages
+        function renderLogin() {
+            document.getElementById('app').innerHTML = `
+                <div class="auth-page">
+                    <div class="auth-container">
+                        <div class="auth-header">
+                            <div class="logo-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h2>Welcome Back</h2>
+                            <p>Sign in to your IJRS account</p>
+                        </div>
+                        
+                        <form class="auth-form" onsubmit="handleLogin(event)">
+                            <div class="form-row">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required placeholder="Enter your email">
+                                <span class="error-message">Please enter a valid email</span>
+                            </div>
+                            
+                            <div class="form-row">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" required placeholder="Enter your password" minlength="6">
+                                <span class="error-message">Password must be at least 6 characters</span>
+                            </div>
+                            
+                            <div class="auth-options">
+                                <label class="remember-me">
+                                    <input type="checkbox" id="remember"> Remember me
+                                </label>
+                                <a onclick="showModal('Reset Password', 'Enter your email to receive password reset instructions.')" class="forgot-password">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt"></i> Sign In
+                            </button>
+                        </form>
+                        
+                        <div class="auth-divider">or continue with</div>
+                        
+                        <div class="social-login">
+                            <button class="btn-social" onclick="socialLogin('google')">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                            <button class="btn-social" onclick="socialLogin('orcid')">
+                                <i class="fab fa-orcid"></i> ORCID
+                            </button>
+                        </div>
+                        
+                        <div class="auth-footer">
+                            Don't have an account? <a onclick="navigate('signup')">Sign up</a>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 1.5rem;">
+                            <a onclick="navigate('home')" class="btn btn-ghost btn-sm">
+                                <i class="fas fa-arrow-left"></i> Back to Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSignup() {
+            document.getElementById('app').innerHTML = `
+                <div class="auth-page">
+                    <div class="auth-container">
+                        <div class="auth-header">
+                            <div class="logo-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h2>Create Account</h2>
+                            <p>Join IJRS to submit and track your research</p>
+                        </div>
+                        
+                        <form class="auth-form" onsubmit="handleSignup(event)">
+                            <div class="form-row">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required placeholder="Enter your full name">
+                            </div>
+                            
+                            <div class="form-row">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required placeholder="Enter your email">
+                            </div>
+                            
+                            <div class="form-row">
+                                <label for="institution">Institution/Organization</label>
+                                <input type="text" id="institution" placeholder="Enter your institution">
+                            </div>
+                            
+                            <div class="form-row">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" required placeholder="Create password" minlength="6">
+                            </div>
+                            
+                            <div class="form-row">
+                                <label for="confirm-password">Confirm Password</label>
+                                <input type="password" id="confirm-password" required placeholder="Confirm password">
+                            </div>
+                            
+                            <label class="remember-me" style="font-size: 0.875rem; margin-top: 0.5rem;">
+                                <input type="checkbox" required> I agree to the <a onclick="showModal('Terms of Service', 'Terms and conditions...')">Terms of Service</a> and <a onclick="showModal('Privacy Policy', 'Privacy policy details...')">Privacy Policy</a>
+                            </label>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg" style="margin-top: 0.5rem;">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+                        </form>
+                        
+                        <div class="auth-divider">or sign up with</div>
+                        
+                        <div class="social-login">
+                            <button class="btn-social" onclick="socialLogin('google')">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                            <button class="btn-social" onclick="socialLogin('orcid')">
+                                <i class="fab fa-orcid"></i> ORCID
+                            </button>
+                        </div>
+                        
+                        <div class="auth-footer">
+                            Already have an account? <a onclick="navigate('login')">Sign in</a>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 1.5rem;">
+                            <a onclick="navigate('home')" class="btn btn-ghost btn-sm">
+                                <i class="fas fa-arrow-left"></i> Back to Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Dashboard
+        function renderDashboard() {
+            if (!state.currentUser) {
+                showToast('Please login to access dashboard', 'error');
+                navigate('login');
+                return;
+            }
+
+            const userSubmissions = state.submissions.filter(s => s.author === state.currentUser.email);
+
+            document.getElementById('app').innerHTML = `
+                ${renderHeader()}
+                
+                <div class="dashboard">
+                    <div class="container">
+                        <div class="dashboard-grid">
+                            <aside class="sidebar">
+                                <ul class="sidebar-menu">
+                                    <li><a onclick="navigate('dashboard')" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                                    <li><a onclick="navigate('submit')"><i class="fas fa-upload"></i> New Submission</a></li>
+                                    <li><a onclick="navigate('track')"><i class="fas fa-search"></i> Track Submission</a></li>
+                                    <li><a onclick="showToast('Profile page coming soon!', 'info')"><i class="fas fa-user"></i> Profile</a></li>
+                                    <li><a onclick="showToast('Settings page coming soon!', 'info')"><i class="fas fa-cog"></i> Settings</a></li>
+                                    <li><a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                                </ul>
+                            </aside>
+                            
+                            <main class="dashboard-content">
+                                <h2 style="margin-bottom: 0.5rem; font-family: var(--font-display); color: var(--primary);">Welcome, ${state.currentUser.name}</h2>
+                                <p style="color: var(--text-muted); margin-bottom: 2rem;">Manage your submissions and track publication progress</p>
+                                
+                                <div class="stats-cards">
+                                    <div class="stat-card">
+                                        <div class="stat-card-value">${userSubmissions.length}</div>
+                                        <div class="stat-card-label">Total Submissions</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-card-value">${userSubmissions.filter(s => s.status === 'under_review').length}</div>
+                                        <div class="stat-card-label">Under Review</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-card-value">${userSubmissions.filter(s => s.status === 'accepted').length}</div>
+                                        <div class="stat-card-label">Accepted</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-card-value">${userSubmissions.filter(s => s.status === 'published').length}</div>
+                                        <div class="stat-card-label">Published</div>
+                                    </div>
+                                </div>
+                                
+                                <h3 style="margin-bottom: 1.25rem; font-family: var(--font-display);">Recent Submissions</h3>
+                                ${userSubmissions.length === 0 ? `
+                                    <div style="text-align: center; padding: 4rem; background: var(--bg-cream); border-radius: var(--radius-lg); border: 2px dashed var(--border);">
+                                        <i class="fas fa-inbox" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem; opacity: 0.5;"></i>
+                                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">No submissions yet. Start your publication journey today.</p>
+                                        <a onclick="navigate('submit')" class="btn btn-primary">Submit Your First Article</a>
+                                    </div>
+                                ` : `
+                                    <div class="articles-list">
+                                        ${userSubmissions.slice(-3).map(sub => `
+                                            <div class="article-card" style="border-left: 4px solid ${getStatusColor(sub.status)};">
+                                                <div class="article-header">
+                                                    <span class="article-type research">Manuscript</span>
+                                                    <span style="background: ${getStatusColor(sub.status)}15; color: ${getStatusColor(sub.status)}; padding: 0.25rem 0.75rem; border-radius: var(--radius); font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">
+                                                        ${formatStatus(sub.status)}
+                                                    </span>
+                                                </div>
+                                                <h4 style="font-family: var(--font-display); margin-bottom: 0.5rem; font-size: 1.125rem;">${sub.title}</h4>
+                                                <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem;">
+                                                    <i class="fas fa-clock" style="margin-right: 0.5rem;"></i>Submitted: ${new Date(sub.date).toLocaleDateString()} | 
+                                                    <i class="fas fa-fingerprint" style="margin-right: 0.5rem; margin-left: 0.5rem;"></i>ID: ${sub.id}
+                                                </p>
+                                                <div class="article-actions">
+                                                    <a onclick="showToast('Viewing submission details...', 'info')" class="btn btn-outline btn-sm">View Details</a>
+                                                    ${sub.status === 'revision_required' ? '<a onclick="showToast(\'Opening revision interface...\', \'info\')" class="btn btn-primary btn-sm">Submit Revision</a>' : ''}
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                `}
+                                
+                                <div style="margin-top: 2.5rem; text-align: center;">
+                                    <a onclick="navigate('submit')" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-plus"></i> New Submission
+                                    </a>
+                                </div>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+                
+                ${renderFooter()}
+            `;
+        }
+
+        // Submit Page
+        function renderSubmit() {
+            if (!state.currentUser) {
+                showToast('Please login to submit articles', 'error');
+                navigate('login');
+                return;
+            }
+
+            document.getElementById('app').innerHTML = `
+                ${renderHeader()}
+                
+                <div class="dashboard">
+                    <div class="container">
+                        <div class="dashboard-grid">
+                            <aside class="sidebar">
+                                <ul class="sidebar-menu">
+                                    <li><a onclick="navigate('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                                    <li><a onclick="navigate('submit')" class="active"><i class="fas fa-upload"></i> New Submission</a></li>
+                                    <li><a onclick="navigate('track')"><i class="fas fa-search"></i> Track Submission</a></li>
+                                    <li><a onclick="showToast('Profile page coming soon!', 'info')"><i class="fas fa-user"></i> Profile</a></li>
+                                    <li><a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                                </ul>
+                            </aside>
+                            
+                            <main class="dashboard-content">
+                                <h2 style="margin-bottom: 0.5rem; font-family: var(--font-display); color: var(--primary);">Submit Manuscript</h2>
+                                <p style="color: var(--text-muted); margin-bottom: 2rem;">Complete the form below to submit your research for peer review</p>
+                                
+                                <form class="submission-form" onsubmit="handleSubmission(event)">
+                                    <div class="form-section">
+                                        <h4><i class="fas fa-info-circle"></i> Article Information</h4>
+                                        
+                                        <div class="form-row">
+                                            <label>Article Title *</label>
+                                            <input type="text" name="title" required placeholder="Enter full article title" class="form-control">
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <label>Discipline *</label>
+                                            <select name="discipline" required class="form-control">
+                                                <option value="">Select primary discipline</option>
+                                                <option value="natural-sciences">Natural Sciences</option>
+                                                <option value="social-sciences">Social Sciences</option>
+                                                <option value="humanities-arts">Humanities & Arts</option>
+                                                <option value="professions">Professions</option>
+                                                <option value="technology">Technology & Engineering</option>
+                                                <option value="health">Health & Medicine</option>
+                                                <option value="interdisciplinary">Interdisciplinary Studies</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <label>Abstract *</label>
+                                            <textarea name="abstract" required rows="6" class="form-control" placeholder="Enter abstract (max 300 words)" style="resize: vertical; font-family: var(--font-serif); line-height: 1.6;"></textarea>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <label>Keywords *</label>
+                                            <input type="text" name="keywords" required placeholder="Enter keywords separated by commas" class="form-control">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-section">
+                                        <h4><i class="fas fa-users"></i> Authors</h4>
+                                        
+                                        <div class="form-row">
+                                            <label>Corresponding Author *</label>
+                                            <input type="text" value="${state.currentUser.name}" readonly class="form-control" style="background: var(--bg-cream); color: var(--text-muted);">
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <label>Additional Authors</label>
+                                            <input type="text" name="coauthors" placeholder="Enter names and affiliations, separated by semicolons" class="form-control">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-section">
+                                        <h4><i class="fas fa-file-upload"></i> File Upload</h4>
+                                        
+                                        <div class="file-upload" onclick="document.getElementById('manuscript').click()">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p><strong>Click to upload manuscript</strong></p>
+                                            <p style="font-size: 0.875rem; color: var(--text-muted);">PDF, DOC, or DOCX (Max 20MB)</p>
+                                            <input type="file" id="manuscript" accept=".pdf,.doc,.docx" style="display: none;" onchange="handleFileSelect(this)">
+                                        </div>
+                                        
+                                        <div id="fileList" style="margin-top: 1rem;"></div>
+                                        
+                                        <div class="file-upload" style="margin-top: 1rem;" onclick="document.getElementById('supplementary').click()">
+                                            <i class="fas fa-paperclip"></i>
+                                            <p><strong>Supplementary materials</strong> (optional)</p>
+                                            <p style="font-size: 0.875rem; color: var(--text-muted);">Data, figures, appendices</p>
+                                            <input type="file" id="supplementary" multiple style="display: none;">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-section">
+                                        <h4><i class="fas fa-check-circle"></i> Declarations</h4>
+                                        
+                                        <label style="display: flex; gap: 0.75rem; margin-bottom: 1.25rem; font-size: 0.9375rem; color: var(--text-secondary); cursor: pointer;">
+                                            <input type="checkbox" required style="margin-top: 0.25rem; accent-color: var(--primary);">
+                                            <span>This manuscript is original work and has not been published elsewhere</span>
+                                        </label>
+                                        
+                                        <label style="display: flex; gap: 0.75rem; margin-bottom: 1.25rem; font-size: 0.9375rem; color: var(--text-secondary); cursor: pointer;">
+                                            <input type="checkbox" required style="margin-top: 0.25rem; accent-color: var(--primary);">
+                                            <span>All authors have approved the submission and agree to publication</span>
+                                        </label>
+                                        
+                                        <label style="display: flex; gap: 0.75rem; font-size: 0.9375rem; color: var(--text-secondary); cursor: pointer;">
+                                            <input type="checkbox" required style="margin-top: 0.25rem; accent-color: var(--primary);">
+                                            <span>I agree to the <a onclick="showModal('Publication Ethics', 'Ethics statement...')" style="color: var(--primary); text-decoration: underline;">Publication Ethics</a> and <a onclick="showModal('Copyright', 'Copyright information...')" style="color: var(--primary); text-decoration: underline;">Copyright terms</a></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div style="display: flex; gap: 1rem; padding-top: 1rem;">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-paper-plane"></i> Submit Manuscript
+                                        </button>
+                                        <button type="button" onclick="showToast('Draft saved!', 'success')" class="btn btn-outline btn-lg">
+                                            <i class="fas fa-save"></i> Save Draft
+                                        </button>
+                                    </div>
+                                </form>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+                
+                ${renderFooter()}
+            `;
+        }
+
+        // Track Page
+        function renderTrack() {
+            document.getElementById('app').innerHTML = `
+                ${renderHeader()}
+                
+                <div class="dashboard">
+                    <div class="container">
+                        <div style="max-width: 600px; margin: 0 auto;">
+                            <div class="dashboard-content" style="text-align: center; padding: 3rem;">
+                                <div class="ornament" style="margin-top: 0;">❦</div>
+                                <h2 style="margin-bottom: 0.75rem; font-family: var(--font-display); color: var(--primary);">Track Your Submission</h2>
+                                <p style="color: var(--text-muted); margin-bottom: 2.5rem; font-family: var(--font-serif); font-style: italic;">Enter your manuscript ID and email to check the status</p>
+                                
+                                <form onsubmit="handleTrack(event)" style="display: grid; gap: 1.5rem; text-align: left;">
+                                    <div class="form-row">
+                                        <label>Manuscript ID</label>
+                                        <input type="text" id="track-id" required placeholder="e.g., IJRS-2026-001" class="form-control">
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <label>Email Address</label>
+                                        <input type="email" id="track-email" required placeholder="Enter registered email" class="form-control">
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary btn-lg" style="margin-top: 0.5rem;">
+                                        <i class="fas fa-search"></i> Check Status
+                                    </button>
+                                </form>
+                                
+                                <div id="trackResult" style="margin-top: 2.5rem; text-align: left;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                ${renderFooter()}
+            `;
+        }
+
+        // Article Detail
+        function renderArticleDetail(id) {
+            const article = state.articles.find(a => a.id === parseInt(id));
+            if (!article) {
+                showToast('Article not found', 'error');
+                navigate('home');
+                return;
+            }
+
+            // Show reading progress bar
+            document.getElementById('readingProgress').style.display = 'block';
+
+            document.getElementById('app').innerHTML = `
+                ${renderHeader()}
+                
+                <div class="article-detail">
+                    <div class="article-detail-header">
+                        <div class="container">
+                            <div style="max-width: 850px; margin: 0 auto;">
+                                <span class="article-type ${article.type}">${article.type === 'research' ? 'Research Article' : 'Review Article'}</span>
+                                <h1 style="font-size: 2.5rem; margin: 1.25rem 0; font-family: var(--font-display); line-height: 1.3; font-weight: 600;">${article.title}</h1>
+                                <p style="font-size: 1.125rem; color: var(--text-secondary); font-family: var(--font-serif); font-style: italic; margin-bottom: 1.5rem;">${article.authors}</p>
+                                
+                                <div class="article-meta-full">
+                                    <span><i class="fas fa-calendar"></i> ${new Date(article.published).toLocaleDateString('default', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                                    <span><i class="fas fa-fingerprint"></i> ${article.doi}</span>
+                                    <span><i class="fas fa-folder"></i> ${article.discipline}</span>
+                                    <span><i class="fas fa-eye"></i> ${article.views.toLocaleString()} views</span>
+                                    <span><i class="fas fa-download"></i> ${article.downloads.toLocaleString()} downloads</span>
+                                </div>
+                                
+                                <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    <a onclick="downloadPDF(${article.id})" class="btn btn-primary">
+                                        <i class="fas fa-file-pdf"></i> Download PDF
+                                    </a>
+                                    <a onclick="showModal('Cite this article', 'Citation formats will be available here...')" class="btn btn-outline">
+                                        <i class="fas fa-quote-right"></i> Cite
+                                    </a>
+                                    <a onclick="showModal('Share', 'Sharing options...')" class="btn btn-ghost">
+                                        <i class="fas fa-share-alt"></i> Share
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="container article-content">
+                        <div class="article-abstract">
+                            <h4>Abstract</h4>
+                            <p class="drop-cap">${article.abstract}</p>
+                            
+                            <div class="article-keywords">
+                                ${article.keywords.map(k => `<span class="keyword">${k}</span>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 3rem 0; font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.9; color: var(--text-primary);">
+                            <h3 style="font-family: var(--font-display); font-size: 1.625rem; margin-bottom: 1.5rem; color: var(--primary); font-weight: 600;">Introduction</h3>
+                            <p style="margin-bottom: 1.5rem; text-align: justify;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                            
+                            <p style="margin-bottom: 1.5rem; text-align: justify;">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+                            
+                            <div class="ornament">❦</div>
+                            
+                            <h3 style="font-family: var(--font-display); font-size: 1.625rem; margin: 2.5rem 0 1.5rem; color: var(--primary); font-weight: 600;">Methodology</h3>
+                            <p style="margin-bottom: 1.5rem; text-align: justify;">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.</p>
+                        </div>
+                        
+                        <div style="background: var(--bg-cream); padding: 1.75rem; border-radius: var(--radius-lg); margin: 3rem 0; border: 1px solid var(--border);">
+                            <h4 style="font-family: var(--font-display); color: var(--primary); margin-bottom: 0.75rem; font-weight: 600;">Corresponding Author</h4>
+                            <p style="margin: 0; color: var(--text-secondary);">For inquiries about this article, please contact the corresponding author at the institutional email provided.</p>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+                            <a onclick="navigate('home')" class="btn btn-outline">
+                                <i class="fas fa-arrow-left"></i> Back to Articles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                ${renderFooter()}
+            `;
+
+            // Initialize reading progress
+            initReadingProgress();
+        }
+
+        // Discipline Page
+        function renderDiscipline(disciplineId) {
+            const disciplineMap = {
+                'natural-sciences': 'Natural Sciences',
+                'social-sciences': 'Social Sciences',
+                'humanities-arts': 'Humanities & Arts',
+                'professions': 'Professions',
+                'interdisciplinary': 'Interdisciplinary Studies'
+            };
+
+            const disciplineName = disciplineMap[disciplineId] || disciplineId.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            const filteredArticles = state.articles.filter(a => a.discipline.toLowerCase().includes(disciplineName.toLowerCase()) || disciplineId === 'interdisciplinary');
+
+            document.getElementById('app').innerHTML = `
+                ${renderHeader()}
+                ${renderNavigation()}
+                
+                <section class="section">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2>${disciplineName}</h2>
+                            <p>Research articles in ${disciplineName.toLowerCase()}</p>
+                            <div class="ornament">❦</div>
+                        </div>
+                        
+                        ${filteredArticles.length === 0 ? `
+                            <div style="text-align: center; padding: 5rem; background: var(--bg-cream); border-radius: var(--radius-lg); border: 2px dashed var(--border);">
+                                <i class="fas fa-folder-open" style="font-size: 4rem; color: var(--text-muted); margin-bottom: 1.5rem; opacity: 0.3;"></i>
+                                <h3 style="font-family: var(--font-display); color: var(--text-primary); margin-bottom: 0.75rem;">No articles yet</h3>
+                                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Be the first to publish in this category</p>
+                                <a onclick="navigate('submit')" class="btn btn-primary">Submit Article</a>
+                            </div>
+                        ` : `
+                            <div class="articles-list">
+                                ${filteredArticles.map(article => renderArticleCard(article)).join('')}
+                            </div>
+                        `}
+                    </div>
+                </section>
+                
+                ${renderFooter()}
+            `;
+        }
+
+        // Helper Functions
+        function getStatusColor(status) {
+            const colors = {
+                'submitted': '#d97706',
+                'under_review': '#3b82f6',
+                'revision_required': '#f59e0b',
+                'accepted': '#059669',
+                'rejected': '#dc2626',
+                'published': '#059669'
+            };
+            return colors[status] || '#6b7280';
+        }
+
+        function formatStatus(status) {
+            return status.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        // Event Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+
+            // Simulate authentication
+            const user = {
+                name: email.split('@')[0].replace('.', ' ').replace(/\b\w/g, l => l.toUpperCase()),
+                email: email,
+                institution: 'Sample University'
+            };
+
+            state.currentUser = user;
+            if (remember) {
+                localStorage.setItem('ijrs_user', JSON.stringify(user));
+            }
+
+            showToast('Welcome back, ' + user.name + '!', 'success');
+            setTimeout(() => navigate('dashboard'), 600);
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match!', 'error');
+                return;
+            }
+
+            const user = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                institution: document.getElementById('institution').value
+            };
+
+            state.currentUser = user;
+            localStorage.setItem('ijrs_user', JSON.stringify(user));
+
+            showToast('Account created successfully! Welcome to IJRS.', 'success');
+            setTimeout(() => navigate('dashboard'), 600);
+        }
+
+        function handleSubmission(e) {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const submission = {
+                id: 'IJRS-' + Date.now().toString().slice(-6),
+                title: formData.get('title'),
+                discipline: formData.get('discipline'),
+                abstract: formData.get('abstract'),
+                author: state.currentUser.email,
+                date: new Date().toISOString(),
+                status: 'submitted'
+            };
+
+            state.submissions.push(submission);
+            localStorage.setItem('ijrs_submissions', JSON.stringify(state.submissions));
+
+            showToast('Manuscript submitted successfully! ID: ' + submission.id, 'success');
+            setTimeout(() => navigate('dashboard'), 1500);
+        }
+
+        function handleTrack(e) {
+            e.preventDefault();
+            const id = document.getElementById('track-id').value;
+            const email = document.getElementById('track-email').value;
+
+            const submission = state.submissions.find(s => s.id === id && s.author === email);
+
+            const resultDiv = document.getElementById('trackResult');
+            if (submission) {
+                resultDiv.innerHTML = `
+                    <div class="article-card" style="border-left: 4px solid ${getStatusColor(submission.status)}; animation: slideInRight 0.4s ease;">
+                        <h4 style="font-family: var(--font-display); color: var(--primary); margin-bottom: 0.75rem; font-size: 1.25rem;">${submission.title}</h4>
+                        <div style="display: grid; gap: 0.5rem; margin-bottom: 1rem;">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9375rem;"><strong>Manuscript ID:</strong> ${submission.id}</p>
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9375rem;"><strong>Status:</strong> <span style="color: ${getStatusColor(submission.status)}; font-weight: 600; text-transform: uppercase; font-size: 0.875rem;">${formatStatus(submission.status)}</span></p>
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.9375rem;"><strong>Submitted:</strong> ${new Date(submission.date).toLocaleDateString()}</p>
+                        </div>
+                        <p style="margin: 0; color: var(--text-muted); font-size: 0.875rem; font-style: italic; padding: 0.75rem; background: var(--bg-cream); border-radius: var(--radius);">
+                            ${getStatusDescription(submission.status)}
+                        </p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div style="padding: 2rem; background: #fef2f2; border-radius: var(--radius-lg); color: #991b1b; text-align: center; border: 1px solid #fecaca;">
+                        <i class="fas fa-exclamation-circle" style="font-size: 2rem; margin-bottom: 0.75rem;"></i>
+                        <p style="margin: 0; font-weight: 500;">No submission found</p>
+                        <p style="margin: 0.5rem 0 0; font-size: 0.875rem; opacity: 0.8;">Please check your Manuscript ID and email address</p>
+                    </div>
+                `;
+            }
+        }
+
+        function getStatusDescription(status) {
+            const descriptions = {
+                'submitted': 'Your manuscript has been received and is awaiting initial editorial screening.',
+                'under_review': 'Your manuscript is currently being peer-reviewed by experts in the field.',
+                'revision_required': 'Please revise your manuscript according to reviewers comments and resubmit.',
+                'accepted': 'Congratulations! Your manuscript has been accepted for publication.',
+                'rejected': 'We regret to inform you that your manuscript was not accepted.',
+                'published': 'Your article has been published and is available online with DOI.'
+            };
+            return descriptions[status] || 'Status update pending.';
+        }
+
+        function handleFileSelect(input) {
+            const fileList = document.getElementById('fileList');
+            if (input.files.length > 0) {
+                fileList.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: #f0fdf4; border-radius: var(--radius); color: #166534; border: 1px solid #bbf7d0;">
+                        <i class="fas fa-check-circle" style="font-size: 1.25rem;"></i>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">${input.files[0].name}</div>
+                            <div style="font-size: 0.875rem; opacity: 0.8;">${(input.files[0].size / 1024 / 1024).toFixed(2)} MB</div>
+                        </div>
+                        <i class="fas fa-file-alt" style="font-size: 1.5rem; opacity: 0.5;"></i>
+                    </div>
+                `;
+            }
+        }
+
+        function socialLogin(provider) {
+            showToast(`${provider} login integration coming soon!`, 'info');
+        }
+
+        function logout() {
+            state.currentUser = null;
+            localStorage.removeItem('ijrs_user');
+            showToast('Successfully logged out', 'success');
+            navigate('home');
+        }
+
+        function downloadPDF(articleId) {
+            const article = state.articles.find(a => a.id === articleId);
+            if (article) {
+                article.downloads++;
+                showToast(`Preparing PDF download for "${article.title.substring(0, 40)}..."`, 'success');
+                // In production: window.open(article.pdfUrl, '_blank');
+            }
+        }
+
+        function browseIssue() {
+            const month = document.getElementById('month').value;
+            const year = document.getElementById('year').value;
+
+            if (!month || !year) {
+                showToast('Please select both month and year', 'warning');
+                return;
+            }
+
+            const monthName = new Date(year, month - 1).toLocaleString('default', { month: 'long' });
+            showToast(`Loading ${monthName} ${year} issue...`, 'info');
+        }
+
+        // UI Helpers
+        function navigate(path) {
+            window.location.hash = path;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+
+            const colors = {
+                success: '#059669',
+                error: '#dc2626',
+                warning: '#d97706',
+                info: '#3b82f6'
+            };
+
+            toast.innerHTML = `
+                <i class="fas ${icons[type]}" style="color: ${colors[type]}; font-size: 1.25rem;"></i>
+                <span style="font-weight: 500;">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Auto remove
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        function showModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').innerHTML = `<p>${content}</p>`;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.id === 'modalOverlay' || event.target.classList.contains('modal-close')) {
+                document.getElementById('modalOverlay').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function toggleMobileNav() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function toggleDropdown(element) {
+            const dropdown = element.nextElementSibling;
+            const icon = element.querySelector('i');
+
+            if (dropdown && dropdown.classList.contains('mobile-dropdown')) {
+                dropdown.classList.toggle('active');
+                icon.style.transform = dropdown.classList.contains('active') ? 'rotate(180deg)' : '';
+            }
+        }
+
+        // Header scroll effect
+        function initHeaderScroll() {
+            const header = document.getElementById('mainHeader');
+            if (!header) return;
+
+            let ticking = false;
+
+            function updateHeader() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateHeader);
+                    ticking = true;
+                }
+            });
+        }
+
+        // Reading progress for article pages
+        function initReadingProgress() {
+            const progressBar = document.getElementById('readingProgress');
+            if (!progressBar) return;
+
+            let ticking = false;
+
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = (scrollTop / docHeight) * 100;
+                progressBar.style.width = progress + '%';
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateProgress);
+                    ticking = true;
+                }
+            });
+        }
+
+        function updateReadingProgress() {
+            const progressBar = document.getElementById('readingProgress');
+            if (progressBar) {
+                progressBar.style.display = 'none';
+                progressBar.style.width = '0%';
+            }
+        }
+
+        function initHomeInteractions() {
+            // Initialize header scroll
+            initHeaderScroll();
+        }
+
+        // Initialize
+        window.addEventListener('hashchange', router);
+        window.addEventListener('load', () => {
+            themeManager.init();
+            router();
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                const mobileNav = document.getElementById('mobileNav');
+                if (mobileNav && mobileNav.classList.contains('active')) {
+                    toggleMobileNav();
+                }
+            }
+        });
+
+        // Handle browser back button
+        window.addEventListener('popstate', () => {
+            router();
+        });
+    </script>
+</body>
+
+</html>
